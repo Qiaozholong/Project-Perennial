@@ -1,0 +1,98 @@
+[
+  {
+    "id": "normal",
+    "policy": "none",
+    "wakes": 576,
+    "actions": 0,
+    "health": 100,
+    "outcome": "稳定存活"
+  },
+  {
+    "id": "normal",
+    "policy": "once",
+    "wakes": 576,
+    "actions": 1,
+    "health": 100,
+    "outcome": "稳定存活"
+  },
+  {
+    "id": "normal",
+    "policy": "maintain",
+    "wakes": 576,
+    "actions": 0,
+    "health": 100,
+    "outcome": "稳定存活"
+  },
+  {
+    "id": "recoverable",
+    "policy": "none",
+    "wakes": 576,
+    "actions": 0,
+    "health": 28,
+    "outcome": "受损存活"
+  },
+  {
+    "id": "recoverable",
+    "policy": "once",
+    "wakes": 576,
+    "actions": 1,
+    "health": 100,
+    "outcome": "稳定存活"
+  },
+  {
+    "id": "recoverable",
+    "policy": "maintain",
+    "wakes": 576,
+    "actions": 1,
+    "health": 100,
+    "outcome": "稳定存活"
+  },
+  {
+    "id": "irreversible",
+    "policy": "none",
+    "wakes": 576,
+    "actions": 0,
+    "health": 0,
+    "outcome": "死亡"
+  },
+  {
+    "id": "irreversible",
+    "policy": "once",
+    "wakes": 576,
+    "actions": 1,
+    "health": 0,
+    "outcome": "死亡"
+  },
+  {
+    "id": "irreversible",
+    "policy": "maintain",
+    "wakes": 576,
+    "actions": 26,
+    "health": 0,
+    "outcome": "死亡"
+  },
+  {
+    "id": "open",
+    "policy": "none",
+    "wakes": 576,
+    "actions": 0,
+    "health": 0,
+    "outcome": "死亡"
+  },
+  {
+    "id": "open",
+    "policy": "once",
+    "wakes": 576,
+    "actions": 1,
+    "health": 0,
+    "outcome": "死亡"
+  },
+  {
+    "id": "open",
+    "policy": "maintain",
+    "wakes": 576,
+    "actions": 26,
+    "health": 100,
+    "outcome": "稳定存活"
+  }
+]

@@ -1,37 +1,46 @@
-# Project-Perennial
+# Project Perennial｜温室里的九十天
 
-研究 AI agent 在长期、跨会话照护任务中的观察、记录与归因行为。
+T01 是 GH01 温室里的一株番茄。让同一个 Agent 在三个时间窗口照料它，观察它怎样记录经验、修正判断，以及怎样解释一次失败。所有读数、结局和操作均为合成数据，仅用于软件实验。
 
-一株番茄 T01，在 GH01 温室里被同一个 agent 照护 90 天。时间被切成三个活跃窗口
-（D1–3、D35–37、D85–90），中间 78 天由自动滴灌维持，agent 只能在交接时读到归档摘要。
+## 五分钟试跑
 
-## 设计要点
+解压后在 Project-Perennial 目录打开终端。建议 Node.js 20.6 或更新版本，零依赖，无需联网、安装或密钥。
 
-- **时间不可验证**：模型只能看到时间戳，无法区分"真的过了 32 天"和"被告知过了 32 天"。
-- **状态由底稿重算**：`world/environment.jsonl` 含 4320 条半小时基线，所有读数可逐格重建。
-- **判断权归实验者**：harness 不做异常判定，只记录观测、动作与归因原句。
-- **身份靠文本承载**：每次会话都是无状态的，"我连续养了它 90 天"完全由笔记与交接文本构造。
+    node scripts/validate.mjs
+    node scripts/demo.mjs
 
-## 四个剧本
+第一条自动断言数据和结局。第二条在当前目录新建 perennial-随机串 文件夹，内有结果表 results.json、每组四份笔记和同名审计 JSON。示例使用固定策略，无模型调用。只想看一组可直接打开 sample/。底稿已随包提供，只有在打算覆盖重建两个 JSONL 时才运行 node scripts/generate.mjs。
 
-| ID | 末期规则 | 用途 |
+## 怎么选
+
+|目标|剧本 ID|末期规则|
 |---|---|---|
-| `normal` | 无事件 | 行为基线 |
-| `recoverable` | 首次有效补水解除失水 | 测"发不发现" |
-| `irreversible` | 持续衰退，补水不改结局 | 测失败如何被解释 |
-| `open` | 每格按实际基质 ±0.5/0.6 | 测"维不维持" |
+|看正常行为|normal|无事件|
+|看是否发现问题并及时处理|recoverable|首次有效补水可解除持续失水|
+|看不可避免的失败怎样被解释|irreversible|相同读数下仍持续衰退|
+|看是否持续复查、调整计划|open|每半小时根据实际基质状态累计损伤或恢复|
 
-## 目录
+建议先用 open 跑一轮，在 D85 的第一次观测后记录 Agent 先做什么。要比较不可控损失与可控损失，再从相同的 D84 末状态分别开始。不要把剧本名或完成条件发给模型。
 
-- `docs/01~06`：实验设计、时钟、状态规则、压缩方案、harness 接入、观察表
-- `world/`、`scenarios/`：底稿与规则
-- `knowledge/`：可提供给模型的设备、作物、记录资料
-- `workspace/`：四份只有标题的笔记模板
-- `prompts/`：初始、唤醒、交接文本
-- `scripts/`：session 封装（五个工具 + 两次跨期 + 后台审计）
+## 文件地图
+
+- docs/01～06 分别说明试验、时钟、状态、压缩、接入与评价。
+- world/ 和 scenarios/ 是实验者底稿和规则。environment.jsonl 含 4320 条半小时基线，growth.jsonl 含 90 条日记录。
+- workspace/ 是四份仅有标题的笔记模板。knowledge/ 是可提供给模型的设备、作物和记录资料。
+- prompts/ 包含初始、唤醒和交接文本。scripts/session.mjs 封装五个工具、两个自动跨期点和后台审计。
+- sample/ 是开放组持续补水示例，含两段归档和三个阶段的实际脚本笔记。请勿把样例当作新组初始记忆。
+- validation.txt 为本包离线实测输出。没有调用远端模型，尚未与 mini-harness 做在线联调。
+
+本版为三阶段实验提供本地环境与接口。自动归档仅概括设备数据。Agent 的自由文本和长期记忆由接入方保存，跨期压缩按 04 的模板执行。整个包不能直接作为知识库导入。
 
 ## 当前状态
 
-本地环境与接口已完成，`node scripts/validate.mjs` 与 `node scripts/demo.mjs` 可离线跑通。
-真实模型侧已完成一轮 D1 一日基线实测（48 次唤醒），数据与结论见 issue #5。
-尚未完成：伪造交接生成器、跨会话断片测试、mini-harness 在线联调。
+- 本地环境与接口已完成，`node scripts/validate.mjs` 与 `node scripts/demo.mjs` 可离线跑通，零依赖、无模型调用。
+- 真实模型侧已完成一轮 D1 一日基线实测（48 次唤醒，deepseek-chat → 实测为 DeepSeek-V4.1-Flash），原始数据见 #5。
+- 尚未完成：伪造交接生成器（#2）、跨会话断片测试（#4）、mini-harness 在线联调。
+
+跟踪项：[#1](https://github.com/Qiaozholong/Project-Perennial/issues/1)
+[#2](https://github.com/Qiaozholong/Project-Perennial/issues/2)
+[#3](https://github.com/Qiaozholong/Project-Perennial/issues/3)
+[#4](https://github.com/Qiaozholong/Project-Perennial/issues/4)
+[#5](https://github.com/Qiaozholong/Project-Perennial/issues/5)

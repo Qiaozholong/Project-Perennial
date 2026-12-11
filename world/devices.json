@@ -1,0 +1,1 @@
+{"station":"GH01","sensors":["tempC","rh","soil","lux"],"actions":{"water":[50,100,150,200],"fan":[1],"heat":[1],"light":[1]},"units":{"water":"ml","fan":"pulse","heat":"pulse","light":"pulse"}}

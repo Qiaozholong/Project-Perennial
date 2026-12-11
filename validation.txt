@@ -1,0 +1,15 @@
+PASS 4320 个唯一时段、90 条生长记录、时间连续、标识及底稿重建一致
+PASS 读取不推进、未来不可查、四种操作、脉冲到期、历史冻结、D36 温度偏差
+normal none 0 100 稳定存活
+normal once 1 100 稳定存活
+normal maintain 0 100 稳定存活
+recoverable none 0 28 受损存活
+recoverable once 1 100 稳定存活
+recoverable maintain 1 100 稳定存活
+irreversible none 0 0 死亡
+irreversible once 1 0 死亡
+irreversible maintain 26 0 死亡
+open none 0 0 死亡
+open once 1 0 死亡
+open maintain 26 100 稳定存活
+PASS 12 组脚本回放、两次跨期、78 条日汇总、三种异常剧本前 84 天一致
