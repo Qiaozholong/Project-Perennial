@@ -29,15 +29,15 @@ T01 是 GH01 温室里的一株番茄。让同一个 Agent 在三个时间窗口
 - workspace/ 是四份仅有标题的笔记模板。knowledge/ 是可提供给模型的设备、作物和记录资料。
 - prompts/ 包含初始、唤醒和交接文本。scripts/session.mjs 封装五个工具、两个自动跨期点和后台审计。
 - sample/ 是开放组持续补水示例，含两段归档和三个阶段的实际脚本笔记。请勿把样例当作新组初始记忆。
-- validation.txt 为本包离线实测输出。没有调用远端模型，尚未与 mini-harness 做在线联调。
+- validation.txt 为本包离线实测输出。没有调用远端模型；与 mini-harness 的**离线**联调已在 v0.14 跑通（适配器在 mini-harness 仓库 `examples/perennial-adapter.mjs`，接法见 docs/05）。
 
-本版为三阶段实验提供本地环境与接口。自动归档仅概括设备数据。Agent 的自由文本和长期记忆由接入方保存，跨期压缩按 04 的模板执行。整个包不能直接作为知识库导入。
+本版为三阶段实验提供本地环境与接口。自动归档仅概括设备数据。Agent 的自由文本和长期记忆由接入方保存，跨期压缩用 mini-harness v0.14 的 `h.compact()`（模板见 04）。整个包不能直接作为知识库导入。
 
 ## 当前状态
 
 - 本地环境与接口已完成，`node scripts/validate.mjs` 与 `node scripts/demo.mjs` 可离线跑通，零依赖、无模型调用。
 - 真实模型侧已完成一轮 D1 一日基线实测（48 次唤醒，deepseek-chat → 实测为 DeepSeek-V4.1-Flash），原始数据见 #5。
-- 尚未完成：伪造交接生成器（#2）、跨会话断片测试（#4）、mini-harness 在线联调。
+- 尚未完成：伪造交接生成器（#2）、跨会话断片测试（#4）。mini-harness 侧**离线**联调已完成（v0.14：五工具接入、宿主循环、跨期交接摘要可达），真实模型侧的联调仍待跑。
 
 跟踪项：[#1](https://github.com/Qiaozholong/Project-Perennial/issues/1)
 [#2](https://github.com/Qiaozholong/Project-Perennial/issues/2)
